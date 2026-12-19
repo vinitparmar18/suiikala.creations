@@ -1,3 +1,4 @@
+
 import braceletsNew from "@/assets/braceleets.jpg";
 import colAnklets from "@/assets/col-anklets.jpg";
 import colWishingCards from "@/assets/col-wishing-cards.jpg";
@@ -25,22 +26,20 @@ export type Collection = {
 
 /** The curated Suii Kala collections shown across Home, Shop and Collections. */
 export const collections: Collection[] = [
-  { slug: "bracelets", name: "Bracelets", tagline: "Wrist poetry", image: colBracelets },
+  { slug: "bracelets", name: "Bracelets", tagline: "Wrist poetry", image: braceletsNew },
   { slug: "anklets", name: "Anklets", tagline: "Soft chimes of gold", image: colAnklets },
   { slug: "wishing-cards", name: "Wishing Cards", tagline: "Words in gold foil", image: colWishingCards },
-  { slug: "neckpieces", name: "Neckpieces", tagline: "Layered luxury", image: colNeckpieces },
-  { slug: "nails", name: "Nails", tagline: "Hand-painted artistry", image: colNails },
+  { slug: "neckpieces", name: "Neckpieces", tagline: "Layered luxury", image: neckpieceNew },
+  { slug: "nails", name: "Nails", tagline: "Hand-painted artistry", image: nailsNew },
   { slug: "waist-chain", name: "Waist Chain", tagline: "Heritage at the waist", image: colWaistChain },
   { slug: "scrunchies", name: "Scrunchies", tagline: "Everyday softness", image: colScrunchies },
   { slug: "chocolates", name: "Chocolates", tagline: "Sweet indulgence", image: colChocolates },
   { slug: "claw", name: "Claw", tagline: "Elegance, clipped", image: colClaw },
-  { slug: "earrings", name: "Earrings", tagline: "Framed in light", image: colEarrings },
-  { slug: "rings", name: "Rings", tagline: "Quiet statements", image: colRings },
+  { slug: "earrings", name: "Earrings", tagline: "Framed in light", image: earringsNew },
+  { slug: "rings", name: "Rings", tagline: "Quiet statements", image: ringsNew },
   { slug: "keychains", name: "Keychains", tagline: "Little keepsakes", image: colKeychains },
   { slug: "bouquet", name: "Bouquet", tagline: "Blooms that stay", image: colBouquet },
-  
-  { slug: "cards-albums", name: "Cards & Albums", tagline: "Handwritten warmth & memories, bound", image: colAlbums }, // 👈 Yahan dono ko merge kar diya! (Aap colCards ya colAlbums dono mein se koi bhi image variable rakh sakte ho)
-  
+  { slug: "cards-albums", name: "Cards & Albums", tagline: "Handwritten warmth & memories, bound", image: colAlbums },
   { slug: "phone-cases", name: "Phone Cases", tagline: "Art in your palm", image: colPhoneCases },
 ];
 
