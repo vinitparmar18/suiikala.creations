@@ -60,15 +60,42 @@ function CategoriesPage() {
   const dbCategories = Array.isArray(rawCats) ? rawCats : [];
   const allProducts = Array.isArray(rawProducts) ? rawProducts : [];
 
-  const save = useMutation({
-    mutationFn: (p: typeof empty) => upsertCategory({ data: p as any }),
-    onSuccess: () => { 
-      toast.success("Saved successfully"); 
-      qc.invalidateQueries({ queryKey: ["admin-categories"] }); 
-      setEditing(null); 
-    },
-    onError: (e: any) => toast.error(e.message),
-  });
+  
+const save = useMutation({
+  mutationFn: (p: typeof empty) => upsertCategory({ data: p as any }),
+
+  onSuccess: async (savedCategory) => {
+    toast.success(`${savedCategory.name} saved successfully`);
+
+    // Refresh Admin categories
+    await qc.invalidateQueries({
+      queryKey: ["admin-categories"],
+    });
+
+    // Refresh public website categories
+    await qc.invalidateQueries({
+      queryKey: ["public-categories"],
+    });
+
+    // Refresh collection product counts
+    await qc.invalidateQueries({
+      queryKey: ["collection-counts"],
+    });
+
+    setEditing(null);
+
+    // Reset file input
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  },
+
+  onError: (error: any) => {
+    console.error("Category save error:", error);
+    toast.error(error.message || "Failed to save category");
+  },
+});
+
 
   const del = useMutation({
     mutationFn: (id: string) => deleteCategory({ data: { id } }),
