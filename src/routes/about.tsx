@@ -2,29 +2,35 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import founderImg from "@/assets/founder.jpg";
-import heroImg from "@/assets/hero-luxe.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Suiikala — Founded by Pushti B. Pandya, Surat" },
+      {
+        title: "About Us — Suiikala",
+      },
       {
         name: "description",
         content:
-          "Suiikala is a luxury handmade gifting brand founded by Pushti B. Pandya in Surat. The story behind every handcrafted keepsake, and why families across India choose Suii Kala.",
+          "Suiikala is a luxury handmade gifting brand founded by Pushti B. Pandya in Surat, creating personalised keepsakes and handcrafted jewellery with love.",
       },
       {
         property: "og:title",
-        content: "About Suiikala — Made with Love",
+        content: "About Us — Suiikala",
       },
       {
         property: "og:description",
         content:
-          "The story behind Suii Kala, founded by Pushti B. Pandya in Surat.",
+          "Discover the story of Suiikala, founded by Pushti B. Pandya in Surat.",
       },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      {
+        property: "og:type",
+        content: "website",
+      },
+      {
+        name: "twitter:card",
+        content: "summary",
+      },
     ],
   }),
   component: About,
@@ -32,68 +38,21 @@ export const Route = createFileRoute("/about")({
 
 function About() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
       <SiteNav />
 
-      {/* Hero Section */}
-      <section className="relative h-[58vh] min-h-[400px] overflow-hidden flex items-end">
-        <img
-          src={heroImg}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+      {/* About Us */}
+      <main className="flex-1">
+        <section className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-10 py-16 sm:py-24">
 
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-brand via-forest-brand/60 to-transparent" />
-        <div className="absolute inset-0 grain" />
-
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 pb-14 sm:pb-16 text-cream animate-reveal">
-          <p className="text-[10px] uppercase tracking-[0.4em] text-gold-brand mb-4">
-            Our Story
-          </p>
-
-          <h1 className="font-display italic text-4xl sm:text-5xl md:text-7xl leading-[1.05]">
-            Made with love,
-            <br />
-            <span className="text-gold-shimmer">
-              for the ones you love.
-            </span>
+          <h1 className="font-display italic text-4xl sm:text-5xl md:text-6xl text-forest-brand text-center leading-tight">
+            About Us
           </h1>
-        </div>
-      </section>
 
-      {/* Founder Story */}
-      <section className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 py-16 sm:py-24 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-        <div className="relative animate-fade-up">
-          <img
-            src={founderImg}
-            alt="Pushti B. Pandya — Founder of Suii Kala"
-            loading="lazy"
-            width={1000}
-            height={1250}
-            className="w-full aspect-[4/5] object-cover shadow-luxe"
-          />
+          <div className="mx-auto mt-5 h-[2px] w-16 bg-gold-brand" />
 
-          <div className="absolute -bottom-5 -right-3 sm:-bottom-6 sm:-right-6 bg-gold-brand text-forest-brand p-5 sm:p-6 max-w-[240px] shadow-luxe">
-            <p className="font-display italic text-xl sm:text-2xl leading-none">
-              Pushti B. Pandya
-            </p>
+          <div className="mt-10 space-y-6 text-base sm:text-lg text-muted-foreground leading-relaxed">
 
-            <p className="mt-2 text-[10px] uppercase tracking-[0.2em] font-semibold">
-              Founder · Suii Kala
-            </p>
-          </div>
-        </div>
-
-        <div className="animate-fade-up">
-          <p className="text-[10px] uppercase tracking-[0.4em] text-emerald-brand mb-3">
-            Founder Story
-          </p>
-
-          <h2 className="font-display italic text-3xl sm:text-4xl md:text-5xl text-forest-brand leading-tight">
-            The hands behind Suii Kala
-          </h2>
-
-          <div className="mt-7 space-y-5 text-muted-foreground leading-relaxed">
             <p>
               Suiikala was born from a simple belief — that the most
               meaningful gifts are the ones made with love.
@@ -121,16 +80,17 @@ function About() {
               with love, and created to leave a lasting impression.
             </p>
 
-            <p className="font-display italic text-2xl text-forest-brand">
+            <p className="font-display italic text-2xl sm:text-3xl text-forest-brand">
               This is just the beginning.
             </p>
 
             <p>
               Thank you for being a part of the Suiikala journey.
             </p>
+
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <SiteFooter />
     </div>
